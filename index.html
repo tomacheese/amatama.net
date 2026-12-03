@@ -40,12 +40,14 @@
                 opacity: 0;
             }
 
-            main:hover::before {
+            main:hover::before,
+            main:focus-within::before {
                 transition: 2s;
                 opacity: 0
             }
 
-            main:hover svg {
+            main:hover svg,
+            main:focus-within svg {
                 transition: .5s;
                 opacity: 1;
                 animation: 3s ease-in 1s infinite reverse both running slidein;
@@ -58,6 +60,16 @@
                 text-align: center;
                 width: 100%;
                 background-color: #ccc;
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                main:hover::before,
+                main:focus-within::before,
+                main:hover svg,
+                main:focus-within svg {
+                    transition: none;
+                    animation: none;
+                }
             }
 
             @keyframes slidein {
